@@ -1,0 +1,83 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "endura-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-04-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+  },
+  "vars": {
+    "LLM_PROVIDER": "openai",
+    "ANTHROPIC_MODEL": "claude-3-5-sonnet-latest",
+    "OPENAI_MODEL": "gpt-4o-mini",
+    "MAX_ITERATIONS": "12",
+    "RUN_BUDGET_USD": "2.0",
+    "LLM_TIMEOUT_MS": "60000",
+    "CORS_ORIGIN": "*",
+  },
+  "workflows": [
+    {
+      "name": "agent-run",
+      "binding": "AGENT_WORKFLOW",
+      "class_name": "AgentRunWorkflow",
+    },
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "AGENT_QUEUE",
+        "queue": "endura-agent-jobs",
+      },
+    ],
+    "consumers": [
+      {
+        "queue": "endura-agent-jobs",
+        "dead_letter_queue": "endura-agent-jobs-dlq",
+        "max_batch_size": 10,
+        "max_retries": 3,
+      },
+    ],
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "endura",
+      "database_id": "5821fb64-594c-477d-bf4b-501c7fdd5ac8",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "LIVE",
+        "class_name": "LiveRunDO",
+      },
+    ],
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["LiveRunDO"],
+    },
+  ],
+  "ratelimits": [
+    {
+      "name": "PUBLIC_RL",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 120,
+        "period": 60,
+      },
+    },
+    {
+      "name": "APPROVAL_RL",
+      "namespace_id": "1002",
+      "simple": {
+        "limit": 60,
+        "period": 60,
+      },
+    },
+  ],
+}

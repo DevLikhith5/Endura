@@ -1,0 +1,30 @@
+{
+  "name": "@endura/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:dry": "wrangler deploy --dry-run",
+    "cf-typegen": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --max-warnings 0",
+    "db:migrate:local": "wrangler d1 migrations apply endura --local",
+    "db:migrate:remote": "wrangler d1 migrations apply endura --remote",
+    "test": "vitest run",
+    "test:ci": "vitest run"
+  },
+  "dependencies": {
+    "@endura/shared": "0.1.0",
+    "@hono/zod-validator": "^0.4",
+    "hono": "^4.13.5",
+    "zod": "^3"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.22.0",
+    "@cloudflare/workers-types": "^5",
+    "vitest": "^4.1.11",
+    "wrangler": "4.113.0"
+  }
+}

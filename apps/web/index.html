@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Endura — Durable Agent Runtime</title>
+    <meta
+      name="description"
+      content="Endura is a durable multi-step AI agent runtime on Cloudflare. Runs tool-calling loops with checkpointed steps, automatic retries, and optional human approval gates."
+    />
+    <meta name="theme-color" content="#fafafa" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="180x180" href="/favicon-180x180.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Endura — Durable Agent Runtime" />
+    <meta
+      property="og:description"
+      content="A durable multi-step AI agent runtime on Cloudflare: checkpointed steps, retries, and human approval gates."
+    />
+    <meta property="og:image" content="/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Endura — Durable Agent Runtime" />
+    <meta
+      name="twitter:description"
+      content="A durable multi-step AI agent runtime on Cloudflare: checkpointed steps, retries, and human approval gates."
+    />
+    <meta name="twitter:image" content="/og.png" />
+
+    <script>
+      // Resolve social preview URLs to the deployed origin.
+      document
+        .querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]')
+        .forEach((el) => {
+          el.setAttribute('content', new URL(el.getAttribute('content'), location.href).href);
+        });
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

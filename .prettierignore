@@ -1,0 +1,11 @@
+node_modules
+dist
+.open-next
+.next
+.wrangler
+coverage
+*.lock
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+public/assets

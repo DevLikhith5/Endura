@@ -1,0 +1,2 @@
+ALTER TABLE runs ADD COLUMN task TEXT;
+ALTER TABLE runs ADD COLUMN final_answer TEXT;
